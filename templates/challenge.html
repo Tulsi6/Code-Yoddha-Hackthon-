@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon Challenge | Code Yoddha</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 28px;
+            background: #080d1c;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 30px;
+            background: #151f35;
+            border: 1px solid #f6b73c;
+            border-radius: 16px;
+        }
+
+        h1, h2 {
+            color: #f6b73c;
+        }
+
+        textarea {
+            width: 100%;
+            height: 210px;
+            padding: 15px;
+            background: #080d1c;
+            color: #7df9a5;
+            border: 1px solid #52617e;
+            border-radius: 8px;
+            font: 15px Consolas, monospace;
+        }
+
+        button {
+            margin: 14px 8px 0 0;
+            padding: 13px 22px;
+            background: #f6b73c;
+            border: 0;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #result {
+            min-height: 28px;
+            font-weight: bold;
+        }
+
+        .muted {
+            color: #bdc9df;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>⚔️ LEVEL 1: DRAGON CHALLENGE</h1>
+    <h2>🐉 Defeat the Dragon!</h2>
+
+    <p class="muted">
+        Write a program that prints <b>Hello, Yoddha!</b>
+    </p>
+
+    <p>
+        Selected weapon: <b id="language-label"></b>
+    </p>
+
+    <textarea id="code" spellcheck="false"></textarea>
+
+    <br>
+
+    <button onclick="checkCode()">
+        SUBMIT CODE ⚔️
+    </button>
+
+    <button onclick="location.href='/game'">
+        BACK TO WORLD
+    </button>
+
+    <p id="result" aria-live="polite"></p>
+    <p id="xp-display">⭐ XP earned: 0</p>
+
+</div>
+
+<script>
+
+const lang = localStorage.getItem("playerLanguage") || "Python";
+
+document.getElementById("language-label").textContent = lang;
+
+const starter = {
+    Python: 'print("Hello, Yoddha!")',
+
+    C: '#include <stdio.h>\nint main() { printf("Hello, Yoddha!"); return 0; }',
+
+    "C++": '#include <iostream>\nusing namespace std;\nint main() { cout << "Hello, Yoddha!"; return 0; }',
+
+    Java: 'public class Main { public static void main(String[] args) { System.out.println("Hello, Yoddha!"); } }'
+};
+
+document.getElementById("code").value = starter[lang] || starter.Python;
+
+async function checkCode() {
+
+    const result = document.getElementById("result");
+
+    if (localStorage.getItem("challenge1Completed") === "true") {
+        result.textContent = "🏆 You have already defeated this dragon!";
+        result.style.color = "#7df9a5";
+        return;
+    }
+
+    result.textContent = "⚔️ Checking your answer...";
+    result.style.color = "#f6b73c";
+
+    try {
+
+        const response = await fetch("/check-answer", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                code: document.getElementById("code").value,
+                language: lang
+            })
+        });
+
+        const data = await response.json();
+
+        result.textContent = data.message;
+
+        result.style.color = data.success
+            ? "#7df9a5"
+            : "#ff7777";
+
+        if (data.success) {
+
+            const xp =
+                (Number(localStorage.getItem("playerXP")) || 0)
+                + data.xp;
+
+            localStorage.setItem("playerXP", xp);
+
+            localStorage.setItem("challenge1Completed", "true");
+
+            localStorage.setItem(
+                "completedChallenges",
+                (Number(localStorage.getItem("completedChallenges")) || 0) + 1
+            );
+
+            document.getElementById("xp-display").textContent =
+                "⭐ Total XP: " + xp + " (+" + data.xp + ")";
+        }
+
+    } catch (error) {
+
+        result.textContent =
+            "Server not responding. Make sure Flask is running.";
+
+        result.style.color = "#ff7777";
+    }
+}
+
+</script>
+
+</body>
+</html>

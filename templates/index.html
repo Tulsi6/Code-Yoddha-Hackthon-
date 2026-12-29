@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Yoddha | AI Coding Adventure</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .saathi-panel {
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 25px;
+            background: #101a32;
+            border: 1px solid #34476b;
+            border-radius: 18px;
+            color: white;
+        }
+
+        .saathi-modes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .saathi-modes button {
+            padding: 13px 8px;
+            border: 1px solid #52658b;
+            border-radius: 10px;
+            background: #1d2b49;
+            color: white;
+            cursor: pointer;
+        }
+
+        .saathi-modes button.active {
+            background: #6948d9;
+            border-color: #a28aff;
+        }
+
+        .saathi-panel textarea,
+        .saathi-panel select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            margin: 8px 0 15px;
+            border-radius: 9px;
+            border: 1px solid #52658b;
+            background: #0a1224;
+            color: white;
+        }
+
+        .saathi-panel textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .saathi-panel .ask-button {
+            padding: 13px 24px;
+            border: none;
+            border-radius: 9px;
+            background: #8759ed;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .saathi-panel .ask-button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        #saathi-answer {
+            white-space: pre-wrap;
+            line-height: 1.7;
+            margin-top: 20px;
+            padding: 16px;
+            background: #0a1224;
+            border-radius: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .saathi-label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .saathi-subtitle {
+            color: #bdc9e2;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">⚔️ CODE YODDHA</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="#languages">Languages</a>
+        <a href="#assistant">Code Saathi</a>
+    </nav>
+    <div class="player">⭐ Level 1</div>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="tagline">⚡ YOUR CODING ADVENTURE STARTS HERE</p>
+
+        <h1>
+            LEARN CODE.<br>
+            <span>DEFEAT MONSTERS.</span><br>
+            BECOME A LEGEND.
+        </h1>
+
+        <p class="description">
+            Enter the world of Code Yoddha. Solve coding challenges,
+            learn programming and become a coding champion!
+        </p>
+
+        <button class="start-btn" onclick="startAdventure()">
+            START ADVENTURE ⚔️
+        </button>
+    </div>
+
+    <div class="hero-image">
+        <div class="game-circle">🧙‍♂️</div>
+        <p>YOUR JOURNEY BEGINS NOW</p>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stat-card">
+        <h2>⭐ 0</h2>
+        <p>Total XP</p>
+    </div>
+    <div class="stat-card">
+        <h2>🏆 0</h2>
+        <p>Challenges Won</p>
+    </div>
+    <div class="stat-card">
+        <h2>❤️ 5</h2>
+        <p>Lives Remaining</p>
+    </div>
+</section>
+
+<section class="languages" id="languages">
+    <h2>CHOOSE YOUR WEAPON</h2>
+    <p>Select a programming language to begin your quest.</p>
+
+    <div class="language-container">
+        <div class="language-card">
+            <div class="language-icon">C</div>
+            <h3>C Language</h3>
+            <p>Master programming fundamentals.</p>
+            <button onclick="selectLanguage('C')">SELECT</button>
+        </div>
+
+        <div class="language-card">
+            <div class="language-icon">C++</div>
+            <h3>C++</h3>
+            <p>Level up your programming skills.</p>
+            <button onclick="selectLanguage('C++')">SELECT</button>
+        </div>
+
+        <div class="language-card">
+            <div class="language-icon">☕</div>
+            <h3>Java</h3>
+            <p>Explore object-oriented programming.</p>
+            <button onclick="selectLanguage('Java')">SELECT</button>
+        </div>
+
+        <div class="language-card">
+            <div class="language-icon">🐍</div>
+            <h3>Python</h3>
+            <p>Build your logic with Python.</p>
+            <button onclick="selectLanguage('Python')">SELECT</button>
+        </div>
+    </div>
+</section>
+
+<section class="assistant" id="assistant">
+    <div class="saathi-panel">
+
+        <div class="assistant-icon">🤖</div>
+
+        <h2>MEET CODE SAATHI</h2>
+        <p class="saathi-subtitle">
+            Your personal AI coding mentor powered by Google Gemma 4.
+            Learn, debug and conquer programming!
+        </p>
+
+        <h3>Choose your AI learning mode</h3>
+
+        <div class="saathi-modes">
+            <button class="active" onclick="setMode('mentor',this)">
+                🤖 AI Mentor
+            </button>
+
+            <button onclick="setMode('hint',this)">
+                💡 Smart Hint
+            </button>
+
+            <button onclick="setMode('debug',this)">
+                🐞 Bug Detective
+            </button>
+
+            <button onclick="setMode('explain',this)">
+                📖 Explain Code
+            </button>
+
+            <button onclick="setMode('quiz',this)">
+                🏆 Quiz Master
+            </button>
+        </div>
+
+        <label class="saathi-label" for="saathi-language">
+            Programming language
+        </label>
+
+        <select id="saathi-language">
+            <option>Python</option>
+            <option>C</option>
+            <option>C++</option>
+            <option>Java</option>
+        </select>
+
+        <label class="saathi-label" for="saathi-level">
+            Your skill level
+        </label>
+
+        <select id="saathi-level">
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+        </select>
+
+        <label class="saathi-label" for="saathi-reply-language">
+            Explanation language
+        </label>
+
+        <select id="saathi-reply-language">
+            <option>English</option>
+            <option>Hindi</option>
+            <option>Gujarati</option>
+        </select>
+
+        <label class="saathi-label" for="saathi-question">
+            Your question or coding problem
+        </label>
+
+        <textarea
+            id="saathi-question"
+            placeholder="Example: Explain loops in Python..."
+        ></textarea>
+
+        <label class="saathi-label" for="saathi-code">
+            Paste your code (optional)
+        </label>
+
+        <textarea
+            id="saathi-code"
+            placeholder="Paste your code here for debugging or explanation..."
+        ></textarea>
+
+        <button class="ask-button" id="ask-saathi" onclick="talkToSaathi()">
+            ASK CODE SAATHI ✨
+        </button>
+
+        <div id="saathi-answer" aria-live="polite">
+            Your AI mentor is ready. Choose a mode and ask away!
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>⚔️ CODE YODDHA — LEARN. PLAY. CONQUER.</p>
+    <p>Powered by Google Gemma 4</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+<script>
+    let selectedMode = "mentor";
+
+    function setMode(mode, button) {
+        selectedMode = mode;
+
+        document.querySelectorAll(".saathi-modes button")
+            .forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+
+        document.getElementById("saathi-answer").textContent =
+            "Code Saathi is ready for " + mode + " mode!";
+    }
+
+    async function talkToSaathi() {
+        const question = document.getElementById("saathi-question").value.trim();
+        const code = document.getElementById("saathi-code").value.trim();
+        const language = document.getElementById("saathi-language").value;
+        const level = document.getElementById("saathi-level").value;
+        const replyLanguage = document.getElementById("saathi-reply-language").value;
+
+        const answerBox = document.getElementById("saathi-answer");
+        const askButton = document.getElementById("ask-saathi");
+
+        if (!question && !code) {
+            answerBox.textContent = "Please enter a question or paste your code first.";
+            return;
+        }
+
+        askButton.disabled = true;
+        askButton.textContent = "CODE SAATHI IS THINKING...";
+
+        answerBox.textContent = "⚡ Gemma 4 is analysing your request...";
+
+        try {
+            const response = await fetch("/api/saathi", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    question: question,
+                    code: code,
+                    language: language,
+                    level: level,
+                    reply_language: replyLanguage,
+                    mode: selectedMode
+                })
+            });
+
+            const result = await response.json();
+
+            answerBox.textContent = result.answer ||
+                "Sorry, Code Saathi could not respond.";
+
+        } catch (error) {
+            answerBox.textContent =
+                "Connection error. Please check that Flask is running.";
+        } finally {
+            askButton.disabled = false;
+            askButton.textContent = "ASK CODE SAATHI ✨";
+        }
+    }
+</script>
+
+</body>
+</html>

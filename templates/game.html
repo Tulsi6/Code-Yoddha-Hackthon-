@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Yoddha | Warrior Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #080d1c;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: #f6b73c;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #aab8d0;
+        }
+
+        .dashboard {
+            max-width: 950px;
+            margin: 35px auto;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-align: left;
+            padding: 25px;
+            background: #151f35;
+            border: 1px solid #f6b73c;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .avatar {
+            font-size: 65px;
+            background: #263451;
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .profile h2 {
+            margin: 0 0 10px;
+            color: #f6b73c;
+        }
+
+        .profile p {
+            color: #bdc9df;
+            margin: 5px 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: #151f35;
+            border: 1px solid #35435f;
+            padding: 25px 10px;
+            border-radius: 15px;
+        }
+
+        .stat-card h2 {
+            color: #f6b73c;
+            font-size: 30px;
+            margin: 10px 0;
+        }
+
+        .stat-card p {
+            color: #aab8d0;
+            margin: 0;
+        }
+
+        .progress-box {
+            background: #151f35;
+            border: 1px solid #35435f;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 15px;
+            background: #080d1c;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #f6b73c, #ffdf85);
+            transition: width 0.5s;
+        }
+
+        .game-box {
+            padding: 35px;
+            background: #151f35;
+            border: 1px solid #f6b73c;
+            border-radius: 20px;
+        }
+
+        .monster {
+            font-size: 90px;
+            margin: 25px;
+        }
+
+        .challenge {
+            color: #f6b73c;
+            font-size: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            margin-top: 15px;
+            background: #f6b73c;
+            color: #111827;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ffcf70;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .profile {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>⚔️ CODE YODDHA</h1>
+    <p class="subtitle">Your journey. Your battles. Your legend.</p>
+
+    <div class="dashboard">
+
+        <div class="profile">
+            <div class="avatar" id="avatar">🧙</div>
+
+            <div>
+                <h2 id="welcome">Welcome, Warrior!</h2>
+                <p>⚔️ Programming Weapon: <span id="language">Loading...</span></p>
+                <p>🏆 Warrior Status: Active</p>
+            </div>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <p>⭐ TOTAL XP</p>
+                <h2 id="xp">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>🏅 CURRENT LEVEL</p>
+                <h2 id="level">1</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>🐉 CHALLENGES</p>
+                <h2 id="challenges">0</h2>
+            </div>
+
+        </div>
+
+        <div class="progress-box">
+            <h3>⚡ Level Progress</h3>
+            <p id="progress-text">0 / 100 XP to next level</p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="game-box">
+
+            <h2>🏰 BATTLE ARENA</h2>
+
+            <div class="monster">🐉</div>
+
+            <h2>Level 1: The Dragon Challenge</h2>
+
+            <p class="challenge">
+                Defeat the dragon by solving coding challenges!
+            </p>
+
+            <p>Your Programming Weapon:</p>
+            <h3 id="battle-language">Loading...</h3>
+
+            
+<button type="button"
+    onclick="window.location.href='/challenge'"
+    START CHALLENGE ⚔️
+</button>
+
+
+        </div>
+
+    </div>
+    <script>
+
+    
+const playerName = localStorage.getItem("playerName") || "Warrior";
+const playerLanguage = localStorage.getItem("playerLanguage") || "Python";
+const playerAvatar = localStorage.getItem("playerAvatar") || "🧙";
+
+const xp = Number(localStorage.getItem("playerXP")) || 0;
+const completed = Number(localStorage.getItem("completedChallenges")) || 0;
+
+const level = Math.floor(xp / 100) + 1;
+const progress = xp % 100;
+
+// Player information
+document.getElementById("welcome").innerText =
+    "Welcome, " + playerName + "!";
+
+document.getElementById("language").innerText = playerLanguage;
+document.getElementById("battle-language").innerText = playerLanguage;
+document.getElementById("avatar").innerText = playerAvatar;
+
+// Game statistics
+document.getElementById("xp").innerText = xp;
+document.getElementById("level").innerText = level;
+document.getElementById("challenges").innerText = completed;
+
+// Level progress
+document.getElementById("progress-fill").style.width = progress + "%";
+
+document.getElementById("progress-text").innerText =
+    progress + " / 100 XP to next level";
+</script>
+
+</body>
+</html>
