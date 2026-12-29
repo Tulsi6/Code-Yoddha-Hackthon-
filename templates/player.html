@@ -107,6 +107,11 @@
 
     <h1>⚔️ CHOOSE YOUR WARRIOR</h1>
     <p class="subtitle">Every legend begins with a choice.</p>
+    <p style="margin-top: 10px;">
+        <a href="{{ url_for('home') }}" style="color:#f6b73c;text-decoration:none;margin:0 10px;font-weight:bold;">🏠 Home</a>
+        <a href="{{ url_for('game') }}" style="color:#f6b73c;text-decoration:none;margin:0 10px;font-weight:bold;">🏰 Arena</a>
+        <a href="{{ url_for('challenge') }}" style="color:#f6b73c;text-decoration:none;margin:0 10px;font-weight:bold;">⚔️ Challenges</a>
+    </p>
 
     <div class="selection-box">
 
@@ -139,11 +144,28 @@
         <br><br>
 
         <button onclick="enterWorld()">ENTER THE WORLD ⚔️</button>
+        <p id="player-error" style="color:#ff7777;margin-top:12px;font-weight:bold;"></p>
 
     </div>
 
     <script>
-        let selectedAvatar = "🧙";
+        let selectedAvatar = localStorage.getItem("playerAvatar") || "🧙";
+
+        const savedName = localStorage.getItem("playerName") || "";
+        const savedLanguage =
+            localStorage.getItem("playerLanguage") ||
+            localStorage.getItem("selectedLanguage") ||
+            "";
+
+        if (savedName) {
+            document.getElementById("playerName").value = savedName;
+        }
+        if (savedLanguage) {
+            document.getElementById("language").value = savedLanguage;
+        }
+        document.querySelectorAll(".avatar").forEach(item => {
+            item.classList.toggle("selected", item.textContent.trim() === selectedAvatar);
+        });
 
         function chooseAvatar(element, avatar) {
             document.querySelectorAll(".avatar").forEach(item => {
@@ -157,17 +179,20 @@
         function enterWorld() {
             const name = document.getElementById("playerName").value.trim();
             const language = document.getElementById("language").value;
+            const errorEl = document.getElementById("player-error");
 
             if (!name || !language) {
-                alert("Please enter your name and select a language!");
+                errorEl.textContent = "Please enter your name and select a language!";
                 return;
             }
 
+            errorEl.textContent = "";
             localStorage.setItem("playerName", name);
             localStorage.setItem("playerAvatar", selectedAvatar);
             localStorage.setItem("playerLanguage", language);
+            localStorage.setItem("selectedLanguage", language);
 
-            window.location.href = "/game";
+            window.location.assign("{{ url_for('game') }}");
         }
     </script>
 

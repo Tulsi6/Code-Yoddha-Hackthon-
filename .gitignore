@@ -1,6 +1,26 @@
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environment
 venv/
 .venv/
+env/
+
+# Environment variables and secret API keys
 .env
-__pycache__/
-*.pyc
+.env.*
+
+# Allow example environment file
+!.env.example
+
+# Flask files
+instance/
+
+# IDE settings
+.vscode/
+
+# Operating system files
 .DS_Store
+Thumbs.db

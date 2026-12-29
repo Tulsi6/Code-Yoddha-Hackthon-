@@ -1,3 +1,46 @@
+// LOAD REAL STATS FROM LOCALSTORAGE
+
+function loadHomeStats() {
+    let xp = Number(localStorage.getItem("playerXP")) || 0;
+    let completed = Number(localStorage.getItem("completedChallenges")) || 0;
+
+    try {
+        const raw = localStorage.getItem("progressByLanguage");
+        if (raw) {
+            const map = JSON.parse(raw);
+            if (typeof map === "object" && map !== null) {
+                let total = 0;
+                Object.values(map).forEach(doneList => {
+                    if (Array.isArray(doneList)) {
+                        total += new Set(doneList).size;
+                    }
+                });
+                completed = total;
+                xp = total * 50;
+            }
+        }
+    } catch {
+        // Fallback to playerXP / completedChallenges keys above.
+    }
+
+    const level = Math.floor(xp / 100) + 1;
+    const xpEl = document.getElementById("home-xp");
+    const challengesEl = document.getElementById("home-challenges");
+    const levelEl = document.getElementById("home-level");
+
+    if (xpEl) xpEl.innerText = "⭐ " + xp;
+    if (challengesEl) challengesEl.innerText = "🏆 " + completed;
+    if (levelEl) levelEl.innerText = "⭐ Level " + level;
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadHomeStats);
+} else {
+    loadHomeStats();
+}
+
+
+// START ADVENTURE
 
 function startAdventure() {
     document.getElementById("languages").scrollIntoView({
@@ -5,66 +48,20 @@ function startAdventure() {
     });
 }
 
+
+// SELECT PROGRAMMING LANGUAGE
+
 function selectLanguage(language) {
+    localStorage.setItem("selectedLanguage", language);
     localStorage.setItem("playerLanguage", language);
-    window.location.href = "/player";
+    window.location.assign("/challenge");
 }
 
-async function talkToSaathi() {
 
-    const question = document.getElementById("saathi-question").value.trim();
-    const code = document.getElementById("saathi-code")?.value.trim() || "";
+// CODE SAATHI
 
-    const language = document.getElementById("saathi-language").value;
-    const level = document.getElementById("saathi-level")?.value || "Beginner";
-    const reply_language = document.getElementById("saathi-reply-language")?.value || "English";
-
-    const output = document.getElementById("saathi-answer");
-
-    const selectedMode = document.querySelector(".mode-btn.active");
-    const mode = selectedMode?.dataset.mode || "mentor";
-
-    if (!question && !code) {
-        output.textContent = "Please enter a question or some code first.";
-        return;
+function talkToSaathi() {
+    if (window.openSaathi) {
+        window.openSaathi();
     }
-
-    output.textContent = "🤖 Code Saathi is thinking...";
-
-    try {
-
-        const response = await fetch("/api/saathi", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                question: question,
-                code: code,
-                language: language,
-                level: level,
-                reply_language: reply_language,
-                mode: mode
-            })
-        });
-
-        const data = await response.json();
-
-        output.textContent = data.answer || "No response received.";
-
-    } catch (error) {
-
-        output.textContent =
-            "Could not reach Code Saathi. Check that Flask is running.";
-    }
-}
-
-function selectMode(button, mode) {
-
-    document.querySelectorAll(".mode-btn").forEach(btn => {
-        btn.classList.remove("active");
-    });
-
-    button.classList.add("active");
-    window.selectedSaathiMode = mode;
 }

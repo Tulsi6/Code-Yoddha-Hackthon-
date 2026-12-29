@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Code Yoddha | Warrior Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/saathi.css') }}">
 
     <style>
         * {
@@ -168,6 +169,11 @@
 
     <h1>⚔️ CODE YODDHA</h1>
     <p class="subtitle">Your journey. Your battles. Your legend.</p>
+    <p style="margin-top: 10px;">
+        <a href="{{ url_for('home') }}" style="color:#f6b73c;text-decoration:none;margin:0 12px;font-weight:bold;">🏠 Home</a>
+        <a href="{{ url_for('player') }}" style="color:#f6b73c;text-decoration:none;margin:0 12px;font-weight:bold;">👤 Warrior</a>
+        <a href="{{ url_for('challenge') }}" style="color:#f6b73c;text-decoration:none;margin:0 12px;font-weight:bold;">⚔️ Challenges</a>
+    </p>
 
     <div class="dashboard">
 
@@ -226,7 +232,7 @@
 
             
 <button type="button"
-    onclick="window.location.href='/challenge'"
+    onclick="window.location.assign('{{ url_for('challenge') }}')">
     START CHALLENGE ⚔️
 </button>
 
@@ -238,11 +244,33 @@
 
     
 const playerName = localStorage.getItem("playerName") || "Warrior";
-const playerLanguage = localStorage.getItem("playerLanguage") || "Python";
+const playerLanguage =
+    localStorage.getItem("playerLanguage") ||
+    localStorage.getItem("selectedLanguage") ||
+    "Python";
 const playerAvatar = localStorage.getItem("playerAvatar") || "🧙";
 
-const xp = Number(localStorage.getItem("playerXP")) || 0;
-const completed = Number(localStorage.getItem("completedChallenges")) || 0;
+let xp = Number(localStorage.getItem("playerXP")) || 0;
+let completed = Number(localStorage.getItem("completedChallenges")) || 0;
+
+try {
+    const raw = localStorage.getItem("progressByLanguage");
+    if (raw) {
+        const map = JSON.parse(raw);
+        if (typeof map === "object" && map !== null) {
+            let total = 0;
+            Object.values(map).forEach(doneList => {
+                if (Array.isArray(doneList)) {
+                    total += new Set(doneList).size;
+                }
+            });
+            completed = total;
+            xp = total * 50;
+        }
+    }
+} catch {
+    // Fallback to playerXP / completedChallenges keys.
+}
 
 const level = Math.floor(xp / 100) + 1;
 const progress = xp % 100;
@@ -266,6 +294,7 @@ document.getElementById("progress-fill").style.width = progress + "%";
 document.getElementById("progress-text").innerText =
     progress + " / 100 XP to next level";
 </script>
+    <script src="{{ url_for('static', filename='js/saathi.js') }}"></script>
 
 </body>
 </html>

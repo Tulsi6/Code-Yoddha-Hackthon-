@@ -1,0 +1,142 @@
+{
+  "Python": [
+    {
+      "id": 1,
+      "topic": "print",
+      "title": "Level 1: Print",
+      "monster": "🐉",
+      "prompt": "Fill in the blank to display Hello, Yoddha! in Python.",
+      "starter": "___(\"Hello, Yoddha!\")",
+      "hint": "Use Python's built-in output function name.",
+      "answers": ["print"],
+      "xp": 50
+    },
+    {
+      "id": 2,
+      "topic": "variables",
+      "title": "Level 2: Variables",
+      "monster": "🧌",
+      "prompt": "Fill in the blank to name the variable used in print(hero).",
+      "starter": "___ = \"Yoddha\"\nprint(hero)",
+      "hint": "Match the variable name being printed on the second line.",
+      "answers": ["hero"],
+      "xp": 50
+    },
+    {
+      "id": 3,
+      "topic": "loops",
+      "title": "Level 3: Loops",
+      "monster": "👹",
+      "prompt": "Fill in the blank to repeat the strike 3 times.",
+      "starter": "___ i in range(3):\n    print(\"Strike!\")",
+      "hint": "Use Python's keyword for iterating over a range.",
+      "answers": ["for"],
+      "xp": 50
+    }
+  ],
+  "C": [
+    {
+      "id": 1,
+      "topic": "print",
+      "title": "Level 1: Print",
+      "monster": "🐉",
+      "prompt": "Fill in the blank to print Hello, Yoddha! in C.",
+      "starter": "___(\"Hello, Yoddha!\\n\");",
+      "hint": "Standard output function declared in <stdio.h>.",
+      "answers": ["printf"],
+      "xp": 50
+    },
+    {
+      "id": 2,
+      "topic": "variables",
+      "title": "Level 2: Variables",
+      "monster": "🧌",
+      "prompt": "Fill in the blank with the C type for a whole-number XP value.",
+      "starter": "___ xp = 50;\nprintf(\"%d\", xp);",
+      "hint": "Short keyword for integer numbers in C.",
+      "answers": ["int"],
+      "xp": 50
+    },
+    {
+      "id": 3,
+      "topic": "loops",
+      "title": "Level 3: Loops",
+      "monster": "👹",
+      "prompt": "Fill in the blank to start a counting loop in C.",
+      "starter": "___ (int i = 0; i < 3; i++) {\n    printf(\"Strike!\\n\");\n}",
+      "hint": "Loop keyword that holds init, condition, and increment.",
+      "answers": ["for"],
+      "xp": 50
+    }
+  ],
+  "C++": [
+    {
+      "id": 1,
+      "topic": "print",
+      "title": "Level 1: Print",
+      "monster": "🐉",
+      "prompt": "Fill in the blank to print Hello, Yoddha! in C++.",
+      "starter": "std::___ << \"Hello, Yoddha!\" << std::endl;",
+      "hint": "Standard output stream object in <iostream>.",
+      "answers": ["cout"],
+      "xp": 50
+    },
+    {
+      "id": 2,
+      "topic": "variables",
+      "title": "Level 2: Variables",
+      "monster": "🧌",
+      "prompt": "Fill in the blank with the C++ type for a whole-number XP value.",
+      "starter": "___ xp = 50;\nstd::cout << xp;",
+      "hint": "Short keyword for integer numbers in C++.",
+      "answers": ["int"],
+      "xp": 50
+    },
+    {
+      "id": 3,
+      "topic": "loops",
+      "title": "Level 3: Loops",
+      "monster": "👹",
+      "prompt": "Fill in the blank to start a counting loop in C++.",
+      "starter": "___ (int i = 0; i < 3; i++) {\n    std::cout << \"Strike!\\n\";\n}",
+      "hint": "Loop keyword that holds init, condition, and increment.",
+      "answers": ["for"],
+      "xp": 50
+    }
+  ],
+  "Java": [
+    {
+      "id": 1,
+      "topic": "print",
+      "title": "Level 1: Print",
+      "monster": "🐉",
+      "prompt": "Fill in the blank to print Hello, Yoddha! on a new line in Java.",
+      "starter": "System.out.___(\"Hello, Yoddha!\");",
+      "hint": "Method on System.out that outputs text.",
+      "answers": ["println", "print"],
+      "xp": 50
+    },
+    {
+      "id": 2,
+      "topic": "variables",
+      "title": "Level 2: Variables",
+      "monster": "🧌",
+      "prompt": "Fill in the blank with the Java type for a whole-number XP value.",
+      "starter": "___ xp = 50;\nSystem.out.println(xp);",
+      "hint": "Primitive Java keyword for whole numbers.",
+      "answers": ["int"],
+      "xp": 50
+    },
+    {
+      "id": 3,
+      "topic": "loops",
+      "title": "Level 3: Loops",
+      "monster": "👹",
+      "prompt": "Fill in the blank to start a counting loop in Java.",
+      "starter": "___ (int i = 0; i < 3; i++) {\n    System.out.println(\"Strike!\");\n}",
+      "hint": "Loop keyword that holds init, condition, and increment.",
+      "answers": ["for"],
+      "xp": 50
+    }
+  ]
+}
